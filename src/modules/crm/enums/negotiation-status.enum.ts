@@ -1,0 +1,9 @@
+export enum NegotiationStatus {
+    OPEN = 'OPEN',
+    IN_PROGRESS = 'IN_PROGRESS',
+    OFFER_SHARED = 'OFFER_SHARED',
+    CUSTOMER_REVIEW = 'CUSTOMER_REVIEW',
+    ACCEPTED = 'ACCEPTED',
+    REJECTED = 'REJECTED',
+    CLOSED = 'CLOSED',
+}

@@ -12,6 +12,9 @@ import { User } from './user.entity';
 import { AuditEventType } from '../enums/audit-event-type.enum';
 
 @Entity('audit_events')
+@Index('idx_audit_events_entity', ['entityType', 'entityId'])
+@Index('idx_audit_events_created_at', ['createdAt'])
+@Index('idx_audit_events_correlation_id', ['correlationId'])
 export class AuditEvent {
     @PrimaryGeneratedColumn('uuid')
     id!: string;
@@ -21,6 +24,13 @@ export class AuditEvent {
         nullable: true,
     })
     userId?: string;
+
+    @Column({
+        nullable: true,
+        length: 100,
+        name: 'correlation_id',
+    })
+    correlationId?: string;
 
     @ManyToOne(() => User, {
         nullable: true,

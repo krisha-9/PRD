@@ -13,6 +13,7 @@ import { Role } from './role.entity';
 
 @Entity('user_roles')
 @Index(['userId', 'roleId'], { unique: true })
+@Index('idx_user_roles_role_id', ['roleId'])
 export class UserRole {
     @PrimaryGeneratedColumn('uuid')
     id!: string;

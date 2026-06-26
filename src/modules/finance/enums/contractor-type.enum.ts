@@ -1,0 +1,11 @@
+export enum ContractorType {
+    LABOUR = 'LABOUR',
+    CIVIL = 'CIVIL',
+    ELECTRICAL = 'ELECTRICAL',
+    PLUMBING = 'PLUMBING',
+    INTERIOR = 'INTERIOR',
+    HVAC = 'HVAC',
+    STRUCTURAL = 'STRUCTURAL',
+    CONSULTANT = 'CONSULTANT',
+    OTHER = 'OTHER',
+}

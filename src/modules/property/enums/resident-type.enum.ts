@@ -1,0 +1,4 @@
+export enum ResidentType {
+    OWNER_RESIDENT = 'OWNER_RESIDENT',
+    TENANT_RESIDENT = 'TENANT_RESIDENT',
+}

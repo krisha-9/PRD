@@ -1,0 +1,7 @@
+export enum AssetStatus {
+    ACTIVE = 'ACTIVE',
+    UNDER_MAINTENANCE = 'UNDER_MAINTENANCE',
+    DEPRECIATED = 'DEPRECIATED',
+    DISPOSED = 'DISPOSED',
+    WRITE_OFF = 'WRITE_OFF',
+}

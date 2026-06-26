@@ -1,0 +1,6 @@
+export enum PropertyStatus {
+    VACANT = 'VACANT',
+    OCCUPIED_OWNER = 'OCCUPIED_OWNER',
+    OCCUPIED_TENANT = 'OCCUPIED_TENANT',
+    MAINTENANCE = 'MAINTENANCE',
+}

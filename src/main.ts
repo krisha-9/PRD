@@ -6,6 +6,7 @@ import { WinstonModule } from 'nest-winston';
 import * as winston from 'winston';
 import helmet from 'helmet';
 import compression from 'compression';
+import { HttpExceptionFilter } from './core/common/filters/http-exception.filter';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -67,6 +68,8 @@ async function bootstrap() {
       },
     }),
   );
+
+  app.useGlobalFilters(new HttpExceptionFilter());
 
   // 4. API Prefixing and Versioning (e.g. /api/v1/...)
   const apiPrefix = configService.get<string>('app.apiPrefix', 'api');

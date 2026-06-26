@@ -1,0 +1,7 @@
+export enum CalendarDayType {
+    HOLIDAY = 'HOLIDAY',
+    RAIN_DAY = 'RAIN_DAY',
+    SHUTDOWN = 'SHUTDOWN',
+    WORKING_SATURDAY = 'WORKING_SATURDAY',
+    REGULAR_WORKDAY = 'REGULAR_WORKDAY',
+}

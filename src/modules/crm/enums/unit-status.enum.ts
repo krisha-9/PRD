@@ -1,0 +1,7 @@
+export enum UnitStatus {
+    AVAILABLE = 'AVAILABLE',
+    RESERVED = 'RESERVED',
+    BOOKED = 'BOOKED',
+    BLOCKED = 'BLOCKED',
+    UNDER_MAINTENANCE = 'UNDER_MAINTENANCE',
+}

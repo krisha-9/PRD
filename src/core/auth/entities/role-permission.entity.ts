@@ -13,6 +13,7 @@ import { Permission } from './permission.entity';
 
 @Entity('role_permissions')
 @Index(['roleId', 'permissionId'], { unique: true })
+@Index('idx_role_permissions_permission_id', ['permissionId'])
 export class RolePermission {
     @PrimaryGeneratedColumn('uuid')
     id!: string;

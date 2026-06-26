@@ -10,7 +10,8 @@ import {
 
 import { User } from './user.entity';
 
-@Entity('login_history')
+@Entity('login_histories')
+@Index('idx_login_histories_email_attempted_at', ['email', 'attemptedAt'])
 export class LoginHistory {
     @PrimaryGeneratedColumn('uuid')
     id!: string;

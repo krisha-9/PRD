@@ -13,6 +13,8 @@ import { User } from './user.entity';
 import { SessionStatus } from '../enums/session-status.enum';
 
 @Entity('user_sessions')
+@Index('idx_user_sessions_user_status', ['userId', 'status'])
+@Index('idx_user_sessions_expires_at', ['expiresAt'])
 export class UserSession {
     @PrimaryGeneratedColumn('uuid')
     id!: string;
@@ -75,6 +77,18 @@ export class UserSession {
         nullable: true,
     })
     expiresAt?: Date;
+
+    @Column({
+        type: 'timestamp',
+        nullable: true,
+    })
+    revokedAt?: Date;
+
+    @Column({
+        length: 100,
+        nullable: true,
+    })
+    revokedBy?: string;
 
     @CreateDateColumn()
     createdAt!: Date;

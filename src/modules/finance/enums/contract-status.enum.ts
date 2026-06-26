@@ -1,0 +1,10 @@
+export enum ContractStatus {
+    DRAFT = 'DRAFT',
+    UNDER_REVIEW = 'UNDER_REVIEW',
+    APPROVED = 'APPROVED',
+    ACTIVE = 'ACTIVE',
+    COMPLETED = 'COMPLETED',
+    TERMINATED = 'TERMINATED',
+    EXPIRED = 'EXPIRED',
+    ARCHIVED = 'ARCHIVED',
+}

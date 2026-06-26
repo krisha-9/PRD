@@ -17,4 +17,5 @@ export enum AuditEventType {
     VIEW = 'VIEW',
 
     SECURITY = 'SECURITY',
+    CRM_EVENT = 'CRM_EVENT',
 }

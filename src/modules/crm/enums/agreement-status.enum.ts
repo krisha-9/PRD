@@ -1,0 +1,9 @@
+export enum AgreementStatus {
+    DRAFT = 'DRAFT',
+    UNDER_REVIEW = 'UNDER_REVIEW',
+    APPROVED = 'APPROVED',
+    REJECTED = 'REJECTED',
+    CANCELLED = 'CANCELLED',
+    EXECUTED = 'EXECUTED',
+    ARCHIVED = 'ARCHIVED',
+}

@@ -1,0 +1,7 @@
+export enum MaintenanceType {
+    PREVENTIVE = 'PREVENTIVE',
+    CORRECTIVE = 'CORRECTIVE',
+    PREDICTIVE = 'PREDICTIVE',
+    EMERGENCY = 'EMERGENCY',
+    ROUTINE = 'ROUTINE',
+}

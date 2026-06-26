@@ -11,7 +11,7 @@ import {
 import { PermissionAction } from '../enums/permission-action.enum';
 
 @Entity('permissions')
-@Index(['resource', 'action'], { unique: true })
+@Index('idx_permissions_resource_action_active', ['resource', 'action'], { unique: true, where: 'deleted_at IS NULL' })
 export class Permission {
     @PrimaryGeneratedColumn('uuid')
     id!: string;
@@ -44,6 +44,6 @@ export class Permission {
     @UpdateDateColumn()
     updatedAt!: Date;
 
-    @DeleteDateColumn()
+    @DeleteDateColumn({ name: 'deleted_at' })
     deletedAt?: Date;
 }

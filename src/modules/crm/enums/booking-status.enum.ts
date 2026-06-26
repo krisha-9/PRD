@@ -1,0 +1,7 @@
+export enum BookingStatus {
+    PENDING = 'PENDING',
+    TOKEN_RECEIVED = 'TOKEN_RECEIVED',
+    BOOKED = 'BOOKED',
+    CANCELLED = 'CANCELLED',
+    REFUNDED = 'REFUNDED',
+}

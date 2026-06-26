@@ -87,6 +87,10 @@ export const validationSchema = Joi.object({
   AI_DEFAULT_PROVIDER: Joi.string().valid('openai', 'claude').default('openai'),
   AI_FALLBACK_PROVIDER: Joi.string().valid('openai', 'claude').default('claude'),
 
+  // FINANCE CONFIG
+  FINANCE_ENCRYPTION_KEY: Joi.string().length(64).default('000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f'),
+  FINANCE_APPROVAL_THRESHOLD: Joi.number().default(5000000),
+
   // SWAGGER CONFIG
   SWAGGER_TITLE: Joi.string().default('Real Estate Monolith API'),
   SWAGGER_DESCRIPTION: Joi.string().default('Enterprise Real Estate CRM & ERP Platform API Specification (Phase 1)'),

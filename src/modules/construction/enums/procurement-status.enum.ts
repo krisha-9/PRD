@@ -1,0 +1,10 @@
+export enum ProcurementStatus {
+    DRAFT = 'DRAFT',
+    PENDING_APPROVAL = 'PENDING_APPROVAL',
+    APPROVED = 'APPROVED',
+    REJECTED = 'REJECTED',
+    ORDERED = 'ORDERED',
+    RECEIVED = 'RECEIVED',
+    ARCHIVED = 'ARCHIVED',
+    CANCELLED = 'CANCELLED',
+}

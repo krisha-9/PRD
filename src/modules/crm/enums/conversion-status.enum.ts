@@ -1,0 +1,7 @@
+export enum ConversionStatus {
+    QUALIFIED = 'QUALIFIED',
+    NEGOTIATION = 'NEGOTIATION',
+    BOOKING_IN_PROGRESS = 'BOOKING_IN_PROGRESS',
+    CONVERTED = 'CONVERTED',
+    LOST = 'LOST',
+}

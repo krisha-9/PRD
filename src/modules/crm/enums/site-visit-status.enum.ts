@@ -1,0 +1,8 @@
+export enum SiteVisitStatus {
+    SCHEDULED = 'SCHEDULED',
+    CONFIRMED = 'CONFIRMED',
+    COMPLETED = 'COMPLETED',
+    CANCELLED = 'CANCELLED',
+    NO_SHOW = 'NO_SHOW',
+    RESCHEDULED = 'RESCHEDULED',
+}

@@ -11,6 +11,7 @@ import {
 import { User } from './user.entity';
 
 @Entity('password_resets')
+@Index('idx_password_resets_token_hash', ['tokenHash'], { unique: true })
 export class PasswordReset {
     @PrimaryGeneratedColumn('uuid')
     id!: string;

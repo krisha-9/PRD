@@ -10,8 +10,11 @@ import {
 
 import { UserStatus } from '../enums/user-status.enum';
 import { UserType } from '../enums/user-type.enum';
+import { FinancialSecurityStatus } from '../enums/financial-security-status.enum';
 
 @Entity('users')
+@Index('idx_users_email_active', ['email'], { unique: true, where: 'deleted_at IS NULL' })
+@Index('idx_users_phone_active', ['phone'], { unique: true, where: 'deleted_at IS NULL' })
 export class User {
     @PrimaryGeneratedColumn('uuid')
     id!: string;
@@ -33,22 +36,41 @@ export class User {
     })
     lastName?: string;
 
-    @Index()
     @Column({
-        unique: true,
         length: 255,
     })
     email!: string;
 
-    @Index()
     @Column({
-        unique: true,
         length: 20,
     })
     phone!: string;
 
     @Column()
     passwordHash!: string;
+
+    @Column({
+        nullable: true,
+        length: 255,
+        name: 'financial_security_password_hash',
+    })
+    financialSecurityPasswordHash?: string | null;
+
+    @Column({
+        nullable: true,
+        type: 'timestamp',
+        name: 'financial_security_locked_until',
+    })
+    financialSecurityLockedUntil?: Date | null;
+
+    @Index()
+    @Column({
+        type: 'enum',
+        enum: FinancialSecurityStatus,
+        default: FinancialSecurityStatus.ACTIVE,
+        name: 'financial_security_status',
+    })
+    financialSecurityStatus!: FinancialSecurityStatus;
 
     @Index()
     @Column({
@@ -93,6 +115,6 @@ export class User {
     @UpdateDateColumn()
     updatedAt!: Date;
 
-    @DeleteDateColumn()
+    @DeleteDateColumn({ name: 'deleted_at' })
     deletedAt?: Date;
 }

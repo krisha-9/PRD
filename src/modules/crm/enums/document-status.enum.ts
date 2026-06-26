@@ -1,0 +1,7 @@
+export enum DocumentStatus {
+    UPLOADED = 'UPLOADED',
+    UNDER_VERIFICATION = 'UNDER_VERIFICATION',
+    VERIFIED = 'VERIFIED',
+    REJECTED = 'REJECTED',
+    EXPIRED = 'EXPIRED',
+}

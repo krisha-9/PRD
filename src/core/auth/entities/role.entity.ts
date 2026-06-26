@@ -9,20 +9,18 @@ import {
 } from 'typeorm';
 
 @Entity('roles')
+@Index('idx_roles_name_active', ['name'], { unique: true, where: 'deleted_at IS NULL' })
+@Index('idx_roles_code_active', ['code'], { unique: true, where: 'deleted_at IS NULL' })
 export class Role {
     @PrimaryGeneratedColumn('uuid')
     id!: string;
 
-    @Index()
     @Column({
-        unique: true,
         length: 100,
     })
     name!: string;
 
-    @Index()
     @Column({
-        unique: true,
         length: 100,
     })
     code!: string;
@@ -43,18 +41,12 @@ export class Role {
     })
     isActive!: boolean;
 
-    @Column({
-        nullable: true,
-        length: 50,
-    })
-    branchId?: string;
-
     @CreateDateColumn()
     createdAt!: Date;
 
     @UpdateDateColumn()
     updatedAt!: Date;
 
-    @DeleteDateColumn()
+    @DeleteDateColumn({ name: 'deleted_at' })
     deletedAt?: Date;
 }

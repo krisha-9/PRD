@@ -11,6 +11,7 @@ import {
 import { User } from './user.entity';
 
 @Entity('refresh_tokens')
+@Index('idx_refresh_tokens_token_hash', ['tokenHash'], { unique: true })
 export class RefreshToken {
     @PrimaryGeneratedColumn('uuid')
     id!: string;
@@ -24,6 +25,10 @@ export class RefreshToken {
     })
     @JoinColumn({ name: 'userId' })
     user!: User;
+
+    @Column('uuid')
+    @Index('idx_refresh_tokens_family_id')
+    familyId!: string;
 
     @Column({
         type: 'text',

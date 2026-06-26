@@ -1,0 +1,8 @@
+export enum TransactionType {
+    SALE = 'SALE',
+    INSTALLMENT = 'INSTALLMENT',
+    REFUND = 'REFUND',
+    ADJUSTMENT = 'ADJUSTMENT',
+    TOKEN_PAYMENT = 'TOKEN_PAYMENT',
+    BOOKING_PAYMENT = 'BOOKING_PAYMENT',
+}

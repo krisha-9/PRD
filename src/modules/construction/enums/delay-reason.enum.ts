@@ -1,0 +1,9 @@
+export enum DelayReason {
+    WEATHER = 'WEATHER',
+    LABOUR = 'LABOUR',
+    MATERIAL = 'MATERIAL',
+    APPROVAL = 'APPROVAL',
+    VENDOR = 'VENDOR',
+    DESIGN_CHANGE = 'DESIGN_CHANGE',
+    OTHER = 'OTHER',
+}
